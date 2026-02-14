@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teddy Proposal 💕</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:linear-gradient(135deg,#a18cd1,#fbc2eb);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    text-align:center;
+}
+
+/* Common */
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    font-size:18px;
+    cursor:pointer;
+    margin:10px;
+}
+input{
+    padding:12px;
+    border-radius:12px;
+    border:none;
+    font-size:18px;
+}
+
+.hidden{ display:none; }
+
+/* Gift */
+.gift-container{
+    display:flex;
+    gap:60px;
+    margin-top:40px;
+    position:relative;
+}
+
+.box{
+    width:180px;
+    height:180px;
+    border-radius:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.pink{ background:#ff9aa2; }
+.blue{ background:#4ecdc4; }
+
+/* Sharp Heart */
+.heart{
+    width:40px;
+    height:40px;
+    background:red;
+    position:relative;
+    transform:rotate(-45deg);
+}
+.heart::before,
+.heart::after{
+    content:"";
+    width:40px;
+    height:40px;
+    background:red;
+    border-radius:50%;
+    position:absolute;
+}
+.heart::before{ top:-20px; left:0; }
+.heart::after{ left:20px; top:0; }
+
+/* Falling Hearts */
+.falling-heart{
+    position:absolute;
+    top:-50px;
+    animation:fall linear forwards;
+}
+@keyframes fall{
+    to{ transform:translateY(110vh) rotate(-45deg); }
+}
+
+/* Ribbon */
+.ribbon{
+    position:absolute;
+    width:400px;
+    height:30px;
+    background:red;
+    top:75px;
+    transition:0.6s;
+}
+.hide{
+    opacity:0;
+    transform:scaleX(0);
+}
+
+/* Teddy */
+.teddy{
+    position:absolute;
+    bottom:20px;
+    left:-300px;
+    width:220px;
+    transition:3s linear;
+}
+.walk{ left:40%; }
+
+.proposal-text{
+    font-size:28px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div id="step1">
+    <h2>Enter Your Name 💕</h2>
+    <input type="text" id="nameInput">
+    <br>
+    <button onclick="goStep2()">Continue ✨</button>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="hidden">
+    <h2 id="nameText"></h2>
+    <p>🎁 Open the gift 💝</p>
+
+    <div class="gift-container">
+        <div class="box pink"><div class="heart"></div></div>
+        <div class="box blue"><div class="heart"></div></div>
+        <div class="ribbon" id="ribbon"></div>
+    </div>
+
+    <button onclick="removeRibbon()">Open 🎁</button>
+</div>
+
+<!-- STEP 3 -->
+<div id="step3" class="hidden">
+    <h2>Love Me? 💕</h2>
+    <button onclick="startProposal()">Yes 💛</button>
+</div>
+
+<!-- STEP 4 -->
+<div id="step4" class="hidden">
+    <img src="teddy.jpg" class="teddy" id="teddy">
+    <div class="proposal-text" id="proposalText"></div>
+</div>
+
+<audio id="loveSong">
+    <source src="D:\Downloads\Eppadi Vandhaayo-2-Downringtone.com.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function goStep2(){
+    let name=document.getElementById("nameInput").value;
+    if(name===""){ alert("Enter name 😄"); return;}
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+    document.getElementById("nameText").innerText =
+        name + " 💕 You are special!";
+}
+
+function removeRibbon(){
+    document.getElementById("ribbon").classList.add("hide");
+    setTimeout(()=>{
+        document.getElementById("step2").classList.add("hidden");
+        document.getElementById("step3").classList.remove("hidden");
+    },800);
+}
+
+function startProposal(){
+
+    document.getElementById("step3").classList.add("hidden");
+
+    // 💖 HEART RAIN FIRST
+    for(let i=0;i<40;i++){
+        let heart=document.createElement("div");
+        heart.className="falling-heart heart";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(2+Math.random()*2)+"s";
+        document.body.appendChild(heart);
+    }
+
+    // Wait for heart rain
+    setTimeout(()=>{
+
+        document.getElementById("step4").classList.remove("hidden");
+
+        let song=document.getElementById("loveSong");
+        song.currentTime=0;
+        song.play();
+
+        let teddy=document.getElementById("teddy");
+        teddy.classList.add("walk");
+
+        setTimeout(()=>{
+            document.getElementById("proposalText").innerHTML=
+           "🐻🌹 Will you be mine forever? 💍💕";
+        },3000);
+
+    },3000);
+}
+
+</script>
+
+</body>
+</html>
